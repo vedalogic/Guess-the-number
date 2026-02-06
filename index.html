@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Mini Project </title>
+        <style>
+            body{
+    background-image:url(https://static.vecteezy.com/system/resources/previews/011/263/043/non_2x/abstract-futuristic-background-of-empty-stage-arena-stadium-spotlgiht-stage-background-vector.jpg);
+    background-size:cover;
+    background-repeat:no-repeat;
+}
+h2{
+    background-color:white;
+}
+h1{
+    color:hotpink;
+}
+p{
+    background-color:white;
+    width:40%;
+}
+        </style>
+    </head>
+    <body>
+        <center>
+            <h2> Guess the Number Game </h2>
+            <h1> Guess a number between 1 and 20 </h1>
+            <input type="number" id="num" min="1" max="20">
+            <button onclick="guessNumber()"> Submit Guess </button>
+            <p id="p1"></p>
+        </center>
+        <script>
+            let randomNumber = Math.floor(Math.random() *20)+1;
+            function guessNumber(){
+                let inputNum =  document.getElementById("num").value;
+                let guess = document.getElementById("p1");
+                if( !inputNum){
+                    guess.innerHTML = "Please Enter a Number";
+                guess.style.color = "red";
+                }else if(inputNum == randomNumber){
+                    guess.innerHTML = " Correct! You guessed it!";
+                    guess.style.color = "green";
+                }else if(inputNum < randomNumber){
+                    guess.innerHTML = "Low. Try again!";
+                    guess.style.color = "orange"
+                }else{
+                    guess.innerHTML = "High. Try again!";
+                    guess.style.color = "orange"
+                }
+            }
+        </script>
+    </body>
+</html>
